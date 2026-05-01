@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Modal Graph RAG - Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e2e8f0; }
+
+  .slide {
+    width: 960px; height: 540px; margin: 40px auto; padding: 48px 60px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden; page-break-after: always;
+  }
+  .slide::before {
+    content: ''; position: absolute; top: -50%; right: -30%; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .slide * { position: relative; z-index: 1; }
+
+  .slide-number { position: absolute; bottom: 16px; right: 24px; font-size: 12px; color: #475569; }
+
+  h1 { font-size: 42px; font-weight: 800; margin-bottom: 12px;
+    background: linear-gradient(135deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  h2 { font-size: 30px; font-weight: 700; margin-bottom: 16px; color: #a5b4fc; }
+  h3 { font-size: 22px; font-weight: 600; margin-bottom: 12px; color: #c4b5fd; }
+
+  .subtitle { font-size: 18px; color: #94a3b8; margin-bottom: 8px; }
+  .meta { font-size: 13px; color: #64748b; margin-top: 16px; }
+
+  ul { list-style: none; padding: 0; }
+  ul li { padding: 6px 0 6px 24px; font-size: 16px; line-height: 1.6; color: #cbd5e1; position: relative; }
+  ul li::before { content: '▸'; position: absolute; left: 0; color: #818cf8; font-weight: bold; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  .card { background: rgba(30,41,59,0.7); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 16px; }
+  .card h4 { font-size: 15px; color: #a5b4fc; margin-bottom: 8px; font-weight: 600; }
+  .card p, .card li { font-size: 13px; line-height: 1.5; }
+
+  .arch-flow { display: flex; align-items: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+  .arch-box { background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 500; text-align: center; }
+  .arch-arrow { color: #818cf8; font-size: 18px; }
+
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin: 2px; }
+  .tag-purple { background: rgba(139,92,246,0.2); color: #c4b5fd; }
+  .tag-blue { background: rgba(59,130,246,0.2); color: #93c5fd; }
+  .tag-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .tag-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: rgba(99,102,241,0.15); padding: 8px 12px; text-align: left; color: #a5b4fc; font-weight: 600; }
+  td { padding: 7px 12px; border-bottom: 1px solid rgba(71,85,105,0.3); color: #cbd5e1; }
+
+  .highlight { color: #818cf8; font-weight: 600; }
+  .small { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+
+  @media print {
+    body { background: white; }
+    .slide { margin: 0; border-radius: 0; box-shadow: none; break-after: page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide">
+  <h1>Multi-Modal Graph RAG System</h1>
+  <p class="subtitle">Retrieval Augmented Generation with Knowledge Graph Capabilities</p>
+  <p class="small" style="margin-top: 24px;">Deep Learning & Computer Vision (23CI62)</p>
+  <p class="small">Department of CSE (AI & ML)</p>
+  <p class="small">Ramaiah Institute of Technology, Bangalore</p>
+  <p class="meta">June 2026</p>
+  <span class="slide-number">1</span>
+</div>
+
+<!-- Slide 2: Problem Statement -->
+<div class="slide">
+  <h2>Problem Statement</h2>
+  <ul>
+    <li>Traditional RAG systems only handle text, missing insights from images and audio</li>
+    <li>No entity-level understanding — documents treated as isolated chunks</li>
+    <li>Enterprise knowledge is inherently multi-modal: PDFs, images, recordings</li>
+    <li>Need: A unified system that ingests, embeds, and retrieves across modalities while building a knowledge graph of entity relationships</li>
+  </ul>
+  <div style="margin-top: 20px;">
+    <h3>Our Solution</h3>
+    <p class="small">A full-stack Multi-Modal Graph RAG that supports text, images, and audio with entity extraction, vector retrieval, reranking, and LLM-based response generation.</p>
+  </div>
+  <span class="slide-number">2</span>
+</div>
+
+<!-- Slide 3: System Architecture -->
+<div class="slide">
+  <h2>System Architecture</h2>
+  <div class="arch-flow">
+    <div class="arch-box">User Input<br><span style="font-size:11px">Text / File / Audio</span></div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">Ingestion Pipeline<br><span style="font-size:11px">PDF / Image / Audio</span></div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">Embedding Layer<br><span style="font-size:11px">SentTrans / CLIP / MFCC</span></div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">ChromaDB<br><span style="font-size:11px">Vector Store</span></div>
+  </div>
+  <div class="arch-flow">
+    <div class="arch-box">Query Processing</div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">Top-K Retrieval<br><span style="font-size:11px">+ Reranker</span></div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">Knowledge Graph<br><span style="font-size:11px">NetworkX</span></div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">LLM Generation<br><span style="font-size:11px">GPT-4o-mini</span></div>
+    <span class="arch-arrow">→</span>
+    <div class="arch-box">Response<br><span style="font-size:11px">+ Sources</span></div>
+  </div>
+  <div style="margin-top: 16px;" class="small">
+    Frontend (React + Vite) ↔ REST API ↔ Backend (FastAPI) ↔ ChromaDB + NetworkX + OpenAI
+  </div>
+  <span class="slide-number">3</span>
+</div>
+
+<!-- Slide 4: Tech Stack -->
+<div class="slide">
+  <h2>Technology Stack</h2>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <h4>Frontend</h4>
+        <p><span class="tag tag-blue">React 19</span> <span class="tag tag-blue">Vite</span> <span class="tag tag-blue">Axios</span> <span class="tag tag-blue">react-dropzone</span></p>
+        <p style="margin-top:8px">Multi-modal upload, query interface, knowledge graph canvas visualization</p>
+      </div>
+      <div class="card">
+        <h4>Backend</h4>
+        <p><span class="tag tag-purple">FastAPI</span> <span class="tag tag-purple">Python 3.11</span> <span class="tag tag-purple">Uvicorn</span></p>
+        <p style="margin-top:8px">REST API with ingestion, query, and KG endpoints</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <h4>AI / ML</h4>
+        <p><span class="tag tag-green">Sentence-Transformers</span> <span class="tag tag-green">CLIP</span> <span class="tag tag-green">Librosa</span> <span class="tag tag-green">OpenAI</span></p>
+        <p style="margin-top:8px">Multi-modal embeddings + LLM generation</p>
+      </div>
+      <div class="card">
+        <h4>Infrastructure</h4>
+        <p><span class="tag tag-amber">ChromaDB</span> <span class="tag tag-amber">NetworkX</span> <span class="tag tag-amber">Docker</span> <span class="tag tag-amber">Docker Compose</span></p>
+        <p style="margin-top:8px">Vector DB, knowledge graph, containerized deployment</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">4</span>
+</div>
+
+<!-- Slide 5: Modalities -->
+<div class="slide">
+  <h2>Multi-Modal Support</h2>
+  <table>
+    <tr><th>Modality</th><th>Formats</th><th>Embedding Model</th><th>Dimensions</th></tr>
+    <tr><td>Text</td><td>TXT, MD, CSV</td><td>all-MiniLM-L6-v2</td><td>384</td></tr>
+    <tr><td>PDF</td><td>PDF</td><td>all-MiniLM-L6-v2</td><td>384</td></tr>
+    <tr><td>Documents</td><td>DOCX</td><td>all-MiniLM-L6-v2</td><td>384</td></tr>
+    <tr><td>Images</td><td>PNG, JPG, GIF, WebP</td><td>CLIP ViT-B/32</td><td>512</td></tr>
+    <tr><td>Audio</td><td>WAV, MP3, FLAC, OGG</td><td>MFCC (Librosa)</td><td>384</td></tr>
+  </table>
+  <p class="small" style="margin-top: 16px;">Each modality has its own ChromaDB collection with cosine similarity for retrieval. Cross-modal queries use text embeddings as the shared query space.</p>
+  <span class="slide-number">5</span>
+</div>
+
+<!-- Slide 6: RAG Pipeline -->
+<div class="slide">
+  <h2>RAG Pipeline Detail</h2>
+  <div class="three-col">
+    <div class="card">
+      <h4>1. Ingestion</h4>
+      <ul><li>PDF text extraction (PyPDF2)</li><li>DOCX parsing</li><li>Image metadata + CLIP</li><li>Audio MFCC features</li><li>Text chunking (512 tokens)</li></ul>
+    </div>
+    <div class="card">
+      <h4>2. Retrieval</h4>
+      <ul><li>Query embedding generation</li><li>Multi-collection search</li><li>Top-K cosine similarity</li><li>Keyword-based reranking</li><li>KG context augmentation</li></ul>
+    </div>
+    <div class="card">
+      <h4>3. Generation</h4>
+      <ul><li>Context assembly from sources</li><li>KG relations included</li><li>GPT-4o-mini synthesis</li><li>Source attribution</li><li>Fallback (no API key)</li></ul>
+    </div>
+  </div>
+  <span class="slide-number">6</span>
+</div>
+
+<!-- Slide 7: Knowledge Graph -->
+<div class="slide">
+  <h2>Knowledge Graph</h2>
+  <div class="two-col">
+    <div>
+      <h3>Entity Extraction</h3>
+      <ul>
+        <li>NER-based extraction from ingested text</li>
+        <li>Capitalized phrase detection as entities</li>
+        <li>Document-to-entity "mentions" edges</li>
+        <li>Metadata nodes for source attributes</li>
+      </ul>
+      <h3 style="margin-top: 16px;">Graph Queries</h3>
+      <ul>
+        <li>Shortest path between entities</li>
+        <li>Subgraph extraction for visualization</li>
+        <li>Related document discovery via shared entities</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Node Types</h4>
+        <p><span class="tag tag-purple">Document</span> — ingested content units</p>
+        <p><span class="tag tag-green">Entity</span> — extracted concepts/names</p>
+        <p><span class="tag tag-amber">Metadata</span> — file attributes</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Edge Types</h4>
+        <p><span class="highlight">mentions</span> — document references entity</p>
+        <p><span class="highlight">has_metadata</span> — document attributes</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Implementation</h4>
+        <p>NetworkX DiGraph with BFS traversal for related document discovery. Canvas-based visualization in frontend.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">7</span>
+</div>
+
+<!-- Slide 8: Dockerization -->
+<div class="slide">
+  <h2>Dockerization & Deployment</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <h4>docker-compose.yml</h4>
+        <p style="font-family: monospace; font-size: 12px; color: #a5b4fc; line-height: 1.8;">
+          services:<br>
+          &nbsp;&nbsp;backend: (FastAPI, port 8000)<br>
+          &nbsp;&nbsp;frontend: (Nginx + React, port 3000)<br>
+          volumes:<br>
+          &nbsp;&nbsp;chroma_data (persistent)<br>
+          &nbsp;&nbsp;uploads_data (persistent)
+        </p>
+      </div>
+      <div class="card" style="margin-top: 12px;">
+        <h4>Run Commands</h4>
+        <p style="font-family: monospace; font-size: 12px; color: #6ee7b7;">
+          docker-compose up --build<br>
+          # Frontend: localhost:3000<br>
+          # Backend: localhost:8000
+        </p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>Backend Dockerfile</h4>
+        <ul><li>Python 3.11-slim base</li><li>System deps: libsndfile, ffmpeg</li><li>pip install requirements</li><li>Uvicorn server on port 8000</li></ul>
+      </div>
+      <div class="card" style="margin-top: 12px;">
+        <h4>Frontend Dockerfile</h4>
+        <ul><li>Node 20 Alpine build stage</li><li>npm ci + npm run build</li><li>Nginx Alpine for serving</li><li>Reverse proxy to backend /api/</li></ul>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">8</span>
+</div>
+
+<!-- Slide 9: Literature Survey -->
+<div class="slide">
+  <h2>Literature Survey</h2>
+  <div class="card" style="margin-bottom: 16px;">
+    <h4>Paper: "Enhancing AI Systems with Agentic Workflows Patterns in Large Language Model"</h4>
+    <p class="small">A. Singh, A. Ehtesham, S. Kumar, T. T. Khoei — IEEE World AI IoT Congress 2024, pp. 527-532</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <h3>Key Findings</h3>
+      <ul>
+        <li>Agentic workflows enable LLMs to plan, reason, and use tools autonomously</li>
+        <li>Patterns: ReAct (Reason+Act), tool-augmented generation, memory-enhanced agents</li>
+        <li>Multi-step reasoning improves accuracy over single-shot prompting</li>
+        <li>Tool integration (retrieval, code execution) extends LLM capabilities</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Relevance to Our Project</h3>
+      <ul>
+        <li>Our RAG system implements the retrieval-augmented pattern</li>
+        <li>Knowledge graph adds structured reasoning capability</li>
+        <li>Multi-modal processing extends beyond text-only agents</li>
+        <li>Reranking implements quality-aware retrieval from the paper's recommendations</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide-number">9</span>
+</div>
+
+<!-- Slide 10: Agentic AI & MCP -->
+<div class="slide">
+  <h2>AI Agents & Agentic Workflows</h2>
+  <div class="two-col">
+    <div>
+      <h3>AI Agents</h3>
+      <ul>
+        <li>Autonomous entities: perceive, reason, act</li>
+        <li>Components: perception, reasoning engine, memory, action module</li>
+        <li>Goal-oriented behavior with tool usage</li>
+        <li>Can collaborate in multi-agent systems</li>
+      </ul>
+      <h3 style="margin-top: 16px;">MCP (Model Context Protocol)</h3>
+      <ul>
+        <li>Standardized protocol for LLM-tool communication</li>
+        <li>Enables agents to connect to external systems</li>
+        <li>Supports databases, APIs, file systems</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Agentic AI Platforms</h3>
+      <div class="card" style="margin-bottom:10px">
+        <h4>n8n</h4>
+        <p>Low-code workflow automation with AI agent nodes. Built-in LangChain support, 400+ integrations, self-hosted.</p>
+      </div>
+      <div class="card">
+        <h4>Activepieces</h4>
+        <p>Open-source no-code automation. AI Copilot for flow design, native AI blocks for OpenAI/Gemini/Anthropic, autonomous agent capabilities.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">10</span>
+</div>
+
+<!-- Slide 11: Challenges -->
+<div class="slide">
+  <h2>Challenges Faced</h2>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:10px">
+        <h4>Cross-Modal Retrieval</h4>
+        <p>Different embedding spaces (384-dim text vs 512-dim CLIP). Solved by using text embeddings as unified query space.</p>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        <h4>Audio Embedding Quality</h4>
+        <p>MFCC features have limited semantic representation. Padded to match text dimensions for unified storage.</p>
+      </div>
+      <div class="card">
+        <h4>Docker Image Size</h4>
+        <p>PyTorch + Transformers models are large (~4GB). Used slim base images and no-cache pip installs.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px">
+        <h4>Knowledge Graph Scalability</h4>
+        <p>In-memory NetworkX graph resets on restart. Mitigated with subgraph extraction and node limits.</p>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        <h4>Entity Extraction Accuracy</h4>
+        <p>Rule-based NER has limited recall. Capitalization heuristics miss some entities. Future: use SpaCy NER.</p>
+      </div>
+      <div class="card">
+        <h4>LLM Cost Management</h4>
+        <p>OpenAI API costs for generation. Implemented fallback mode that shows raw retrieval results without LLM.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">11</span>
+</div>
+
+<!-- Slide 12: Demo -->
+<div class="slide">
+  <h2>Live Demo</h2>
+  <div style="text-align: center; margin-top: 20px;">
+    <h3 style="font-size: 28px; color: #818cf8; margin-bottom: 24px;">System Walkthrough</h3>
+    <div class="three-col" style="text-align: center;">
+      <div class="card">
+        <h4>Step 1: Ingest</h4>
+        <p style="font-size: 36px; margin: 12px 0;">📥</p>
+        <p>Upload PDFs, images, audio files, or paste text into the knowledge base</p>
+      </div>
+      <div class="card">
+        <h4>Step 2: Query</h4>
+        <p style="font-size: 36px; margin: 12px 0;">🔍</p>
+        <p>Ask questions with modality selection, top-K, reranking, and KG options</p>
+      </div>
+      <div class="card">
+        <h4>Step 3: Explore</h4>
+        <p style="font-size: 36px; margin: 12px 0;">🕸️</p>
+        <p>Visualize the knowledge graph of entities and document relationships</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top: 24px;">Frontend: localhost:3000 | Backend API: localhost:8000/docs</p>
+  </div>
+  <span class="slide-number">12</span>
+</div>
+
+<!-- Slide 13: Conclusion -->
+<div class="slide">
+  <h2>Conclusion & Future Scope</h2>
+  <div class="two-col">
+    <div>
+      <h3>Conclusion</h3>
+      <ul>
+        <li>Built a functional multi-modal RAG system handling 5 data types</li>
+        <li>Knowledge graph adds structured reasoning beyond flat retrieval</li>
+        <li>Dockerized for reproducible deployment</li>
+        <li>Modular architecture allows easy extension</li>
+        <li>Works with or without OpenAI API key</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Future Scope</h3>
+      <ul>
+        <li>Video modality support (frame extraction + temporal embeddings)</li>
+        <li>SpaCy/transformer-based NER for better entity extraction</li>
+        <li>Persistent knowledge graph (Neo4j)</li>
+        <li>Fine-tuned cross-modal embeddings</li>
+        <li>Streaming responses with WebSocket</li>
+        <li>User authentication and multi-tenancy</li>
+        <li>Integration with n8n/Activepieces for agentic workflows</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide-number">13</span>
+</div>
+
+<!-- Slide 14: References -->
+<div class="slide">
+  <h2>References</h2>
+  <ul style="font-size: 14px; line-height: 2;">
+    <li>[1] A. Singh et al., "Enhancing AI Systems with Agentic Workflows Patterns in LLM," IEEE World AI IoT Congress, 2024, pp. 527-532</li>
+    <li>[2] D. B. Acharya et al., "Agentic AI: Autonomous Intelligence for Complex Goals — A Comprehensive Survey," IEEE Access, vol. 13, 2025</li>
+    <li>[3] S. Chahar et al., "Agentic AI: A Paradigm Shift in Autonomous Decision-Making," AISTS Conference, 2025</li>
+    <li>[4] C. Shah and R. W. White, "Agents Are Not Enough," Computer, vol. 58, no. 10, 2025</li>
+    <li>[5] Huang, Yu. "Levels of AI agents: from rules to large language models." arXiv:2405.06643, 2024</li>
+    <li>[6] Radford et al., "Learning Transferable Visual Models from Natural Language Supervision" (CLIP), OpenAI, 2021</li>
+    <li>[7] Reimers & Gurevych, "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks," EMNLP 2019</li>
+  </ul>
+  <span class="slide-number">14</span>
+</div>
+
+<!-- Slide 15: Thank You -->
+<div class="slide" style="justify-content: center; align-items: center; text-align: center;">
+  <h1>Thank You</h1>
+  <p class="subtitle" style="margin-top: 12px;">Multi-Modal Graph RAG System</p>
+  <p class="small" style="margin-top: 24px;">Department of CSE (AI & ML)</p>
+  <p class="small">Ramaiah Institute of Technology, Bangalore</p>
+  <p class="meta" style="margin-top: 24px;">Questions?</p>
+  <span class="slide-number">15</span>
+</div>
+
+</body>
+</html>
